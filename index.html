@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guardian Fire Protection — Evidence Timeline | Confidential</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent-red: #e63946;
+    --accent-amber: #f4a261;
+    --accent-green: #52b788;
+    --accent-blue: #4cc9f0;
+    --accent-gold: #ffd60a;
+    --text-primary: #e8e8f0;
+    --text-secondary: #8888aa;
+    --text-dim: #44445a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── STICKY NAV ─── */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,15,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .sticky-nav::-webkit-scrollbar { display: none; }
+  .nav-item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 14px 14px; white-space: nowrap;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-item:hover { color: var(--text-secondary); }
+  .nav-item.active { color: var(--accent-gold); border-bottom-color: var(--accent-gold); }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, #0a0a0f 0%, #141420 100%);
+    border-bottom: 1px solid var(--accent-red);
+    padding: 52px 60px 44px;
+    position: relative; overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(230,57,70,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+    color: var(--accent-red); text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .header-label::before {
+    content: ''; display: inline-block;
+    width: 24px; height: 1px; background: var(--accent-red);
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 50px); font-weight: 900;
+    line-height: 1.1; color: var(--text-primary);
+    max-width: 720px; margin-bottom: 18px;
+  }
+  header h1 span { color: var(--accent-gold); }
+  .header-subtitle {
+    font-size: 15px; color: var(--text-secondary);
+    max-width: 640px; line-height: 1.75;
+  }
+  .header-meta {
+    display: flex; gap: 32px; margin-top: 32px; flex-wrap: wrap;
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .meta-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.15em;
+    color: var(--text-dim); text-transform: uppercase;
+  }
+  .meta-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px; color: var(--accent-blue); font-weight: 600;
+  }
+
+  /* ─── LEGEND ─── */
+  .legend {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    padding: 18px 60px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--text-secondary);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ─── MAIN ─── */
+  main { max-width: 1100px; margin: 0 auto; padding: 60px 40px; }
+
+  /* ─── PHASE HEADERS ─── */
+  .phase-header {
+    display: flex; align-items: center; gap: 16px;
+    margin: 56px 0 32px;
+  }
+  .phase-header:first-child { margin-top: 0; }
+  .phase-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 900;
+    color: var(--text-dim); line-height: 1; min-width: 44px;
+  }
+  .phase-info { flex: 1; }
+  .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--text-primary); margin-bottom: 4px;
+  }
+  .phase-dates {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--text-secondary); letter-spacing: 0.12em;
+  }
+  .phase-rule {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+  }
+
+  /* ─── TIMELINE EVENTS ─── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 6px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--border) 0%, var(--text-dim) 50%, var(--border) 100%);
+  }
+  .event { position: relative; margin-bottom: 18px; }
+  .event::before {
+    content: '';
+    position: absolute; left: -25px; top: 14px;
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 2px solid currentColor;
+    background: var(--bg);
+  }
+  .event.type-win { color: var(--accent-green); }
+  .event.type-red { color: var(--accent-red); }
+  .event.type-amber { color: var(--accent-amber); }
+  .event.type-blue { color: var(--accent-blue); }
+  .event.type-gold { color: var(--accent-gold); }
+
+  .event-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid currentColor;
+    border-radius: 4px; padding: 14px 18px;
+    transition: box-shadow 0.2s;
+  }
+  .event-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+
+  .event-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.15em;
+    color: currentColor; opacity: 0.7;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .event-title {
+    font-weight: 500; font-size: 14px;
+    color: var(--text-primary); margin-bottom: 6px; line-height: 1.4;
+  }
+  .event-detail {
+    font-size: 12.5px; color: var(--text-secondary); line-height: 1.65;
+  }
+  .event-detail strong { color: var(--text-primary); font-weight: 500; }
+  .evidence-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    padding: 2px 8px; border-radius: 2px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    color: var(--text-secondary); margin-top: 8px; margin-right: 4px;
+  }
+  .evidence-tag::before { content: '▶'; font-size: 8px; opacity: 0.6; }
+
+  /* ─── WINS GRID ─── */
+  .wins-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+    gap: 12px; margin: 20px 0;
+  }
+  .win-card {
+    background: rgba(82,183,136,0.05);
+    border: 1px solid rgba(82,183,136,0.15);
+    border-radius: 4px; padding: 14px 16px;
+  }
+  .win-rep {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--accent-green); margin-bottom: 6px;
+  }
+  .win-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
+
+  /* ─── TABLES ─── */
+  .summary-table {
+    width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px;
+  }
+  .summary-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-secondary); padding: 10px 14px; text-align: left;
+    border-bottom: 1px solid var(--border); background: var(--surface);
+  }
+  .summary-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(30,30,46,0.5);
+    vertical-align: top; color: var(--text-secondary); line-height: 1.6;
+  }
+  .status-chip {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+    padding: 2px 7px; border-radius: 2px;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .chip-red { background: rgba(230,57,70,0.15); color: var(--accent-red); }
+  .chip-amber { background: rgba(244,162,97,0.15); color: var(--accent-amber); }
+  .chip-green { background: rgba(82,183,136,0.15); color: var(--accent-green); }
+  .chip-blue { background: rgba(76,201,240,0.15); color: var(--accent-blue); }
+
+  /* ─── DIVIDER ─── */
+  .phase-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 16px 0 40px;
+  }
+
+  /* ─── CONCLUSION ─── */
+  .conclusion {
+    background: linear-gradient(135deg, rgba(255,214,10,0.04), rgba(230,57,70,0.04));
+    border: 1px solid rgba(255,214,10,0.15);
+    border-radius: 6px; padding: 40px 44px; margin-top: 52px;
+  }
+  .conclusion h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: var(--accent-gold); margin-bottom: 24px;
+  }
+  .conclusion p {
+    font-size: 14.5px; color: var(--text-secondary);
+    line-height: 1.9; margin-bottom: 20px;
+  }
+  .conclusion p:last-child { margin-bottom: 0; }
+  .conclusion strong { color: var(--text-primary); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 60px;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px;
+    margin-top: 60px;
+  }
+  footer span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--text-dim);
+  }
+
+  @media (max-width: 640px) {
+    header, footer { padding: 32px 24px; }
+    main { padding: 40px 20px; }
+    .legend { padding: 16px 24px; }
+    .sticky-nav { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav class="sticky-nav">
+  <a class="nav-item" href="#governance">Governance</a>
+  <a class="nav-item" href="#risk">Risk Summary</a>
+  <a class="nav-item" href="#phase01">Pre-Hire</a>
+  <a class="nav-item" href="#phase02">Day One</a>
+  <a class="nav-item" href="#phase03">The Build</a>
+  <a class="nav-item" href="#obstruction">Obstruction</a>
+  <a class="nav-item" href="#phase04">Blocked</a>
+  <a class="nav-item" href="#phase05">Launch</a>
+  <a class="nav-item" href="#phase06">Termination</a>
+  <a class="nav-item" href="#thenvsnow">Then vs. Now</a>
+  <a class="nav-item" href="#risks">Risk Table</a>
+  <a class="nav-item" href="#matrix">Rep vs. Reality</a>
+  <a class="nav-item" href="#ledger">Work Product</a>
+  <a class="nav-item" href="#partners">Partners</a>
+  <a class="nav-item" href="#decisions">Decisions</a>
+  <a class="nav-item" href="#exhibits">Exhibits</a>
+</nav>
+
+<header>
+  <div class="header-label">Confidential — Investor Review</div>
+  <h1>The <span>Evidence Timeline</span><br>Guardian Fire Protection</h1>
+  <p class="header-subtitle">A documented record of the Director of Sales Training role — from pre-hire diagnosis through termination — proving the misrepresentation of deliverables to InvestCorp and the systematic suppression of the operator who built the system from the ground up.</p>
+  <div class="header-meta">
+    <div class="meta-item">
+      <span class="meta-label">Operator</span>
+      <span class="meta-value">Naomi Nazih Shtaiwi</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Role</span>
+      <span class="meta-value">Director of Sales Training</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Start Date</span>
+      <span class="meta-value">Dec 3, 2025</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">InvestCorp 90-Day Plan Launch</span>
+      <span class="meta-value">Dec 3, 2025 — Same Day</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">System Launched</span>
+      <span class="meta-value">Feb 6, 2026</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Terminated</span>
+      <span class="meta-value">Feb 20, 2026 — 9 Days Later</span>
+    </div>
+  </div>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent-gold)"></div>Key Deliverable / Proof Point</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent-green)"></div>Rep Win / Measurable Result</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent-red)"></div>Obstruction / Misrepresentation</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent-amber)"></div>Leadership / Direction Failure</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent-blue)"></div>Communication Record</div>
+</div>
+
+<main>
+
+  <!-- ─── 00B: GOVERNANCE MAP / ORG CHART ─── -->
+  <div id="governance" class="phase-header">
+    <div class="phase-number" style="font-size:32px;">GOV</div>
+    <div class="phase-info">
+      <div class="phase-title">Governance Risk — The Family Control Stack</div>
+      <div class="phase-dates">Every critical reporting and execution function routes through one family</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <div style="background:rgba(230,57,70,0.03); border:1px solid rgba(230,57,70,0.15); border-radius:6px; padding:32px 36px; margin-bottom:20px;">
+
+    <!-- Org chart visual -->
+    <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--text-dim); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:24px;">Effective Reporting Structure — Not What Was Shown to InvestCorp</div>
+
+    <div style="display:flex; flex-direction:column; align-items:center; gap:0;">
+
+      <!-- Ray -->
+      <div style="background:rgba(230,57,70,0.1); border:1px solid rgba(230,57,70,0.4); border-radius:4px; padding:12px 28px; text-align:center; min-width:260px;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-red); letter-spacing:0.15em; margin-bottom:4px;">CEO</div>
+        <div style="font-size:14px; color:var(--text-primary); font-weight:500;">Ray Misfeldt</div>
+      </div>
+
+      <div style="width:1px; height:28px; background:rgba(230,57,70,0.4);"></div>
+
+      <!-- Row 2: Ray direct reports — Tayler, Patti, Jason Shinton COO, Curt Arnold CFO -->
+      <div style="display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; justify-content:center;">
+
+        <!-- Tayler column -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:0;">
+          <div style="background:rgba(230,57,70,0.08); border:1px solid rgba(230,57,70,0.3); border-radius:4px; padding:12px 18px; text-align:center; min-width:195px; max-width:210px;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-red); letter-spacing:0.12em; margin-bottom:4px;">VP SALES — CEO's Daughter</div>
+            <div style="font-size:13px; color:var(--text-primary); font-weight:500;">Tayler Misfeldt</div>
+            <div style="font-size:10px; color:var(--text-dim); margin-top:4px;">Controls all field execution, partner communication, approval authority, and investor narrative. Reports directly to father. No independent oversight.</div>
+          </div>
+          <div style="width:1px; height:18px; background:rgba(230,57,70,0.3);"></div>
+          <!-- Tayler reports: Kaitlyn, Yasamen, William -->
+          <div style="display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap; justify-content:center;">
+            <div style="background:rgba(230,57,70,0.06); border:1px solid rgba(230,57,70,0.2); border-radius:4px; padding:8px 12px; text-align:center; min-width:148px; max-width:160px;">
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:8px; color:var(--accent-amber); letter-spacing:0.08em; margin-bottom:3px;">SALESFORCE ADMIN — Stepsister</div>
+              <div style="font-size:11px; color:var(--text-primary); font-weight:500;">Kaitlyn Perreira</div>
+              <div style="font-size:10px; color:var(--text-dim); margin-top:3px;">Controls data access. No CRM background. KPI tracking blocked 60+ days.</div>
+            </div>
+            <div style="background:rgba(244,162,97,0.06); border:1px solid rgba(244,162,97,0.2); border-radius:4px; padding:8px 12px; text-align:center; min-width:148px; max-width:160px;">
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:8px; color:var(--accent-amber); letter-spacing:0.08em; margin-bottom:3px;">NATIONAL ROLE — Ali's Niece</div>
+              <div style="font-size:11px; color:var(--text-primary); font-weight:500;">Yasamen Namdar</div>
+              <div style="font-size:10px; color:var(--text-dim); margin-top:3px;">Placed in undefined national role after failing in prior position.</div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:0;">
+              <div style="background:rgba(76,201,240,0.05); border:1px solid rgba(76,201,240,0.15); border-radius:4px; padding:8px 12px; text-align:center; min-width:148px; max-width:160px;">
+                <div style="font-family:'IBM Plex Mono',monospace; font-size:8px; color:var(--accent-blue); letter-spacing:0.08em; margin-bottom:3px;">CORP MARKETING MANAGER</div>
+                <div style="font-size:11px; color:var(--text-primary); font-weight:500;">William Lockhart</div>
+                <div style="font-size:10px; color:var(--text-dim); margin-top:3px;">Communication filtered through Tayler. She reported many times: "Ray doesn't understand marketing."</div>
+              </div>
+              <div style="width:1px; height:14px; background:rgba(76,201,240,0.2);"></div>
+              <div style="background:rgba(76,201,240,0.04); border:1px solid rgba(76,201,240,0.12); border-radius:4px; padding:7px 11px; text-align:center; min-width:140px; max-width:155px;">
+                <div style="font-family:'IBM Plex Mono',monospace; font-size:8px; color:var(--accent-blue); letter-spacing:0.08em; margin-bottom:2px;">DIGITAL MARKETING COORD</div>
+                <div style="font-size:11px; color:var(--text-primary); font-weight:500;">Gary Martinez</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patti column (direct to Ray) -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:0;">
+          <div style="background:rgba(230,57,70,0.06); border:1px solid rgba(230,57,70,0.2); border-radius:4px; padding:12px 18px; text-align:center; min-width:185px; max-width:198px;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-amber); letter-spacing:0.12em; margin-bottom:4px;">SALESFORCE MGR — CEO's Wife</div>
+            <div style="font-size:13px; color:var(--text-primary); font-weight:500;">Patti Misfeldt</div>
+            <div style="font-size:10px; color:var(--text-dim); margin-top:4px;">Manages CRM reporting. No relevant technical background. Qualified Director of Technology reports to Patti. Reporting integrity unverifiable.</div>
+          </div>
+        </div>
+
+        <!-- Jason COO column -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:0;">
+          <div style="background:rgba(82,183,136,0.05); border:1px solid rgba(82,183,136,0.15); border-radius:4px; padding:12px 18px; text-align:center; min-width:185px; max-width:198px;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-green); letter-spacing:0.12em; margin-bottom:4px;">COO</div>
+            <div style="font-size:13px; color:var(--text-primary); font-weight:500;">Jason Shinton</div>
+            <div style="font-size:10px; color:var(--text-dim); margin-top:4px;">Key independent contact. Interview separately from Ray and Tayler for unfiltered operational perspective.</div>
+          </div>
+        </div>
+
+        <!-- Curt CFO column + direct reports -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:0;">
+          <div style="background:rgba(82,183,136,0.05); border:1px solid rgba(82,183,136,0.15); border-radius:4px; padding:12px 18px; text-align:center; min-width:185px; max-width:198px;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-green); letter-spacing:0.12em; margin-bottom:4px;">CFO</div>
+            <div style="font-size:13px; color:var(--text-primary); font-weight:500;">Curt Arnold</div>
+          </div>
+          <div style="width:1px; height:18px; background:rgba(82,183,136,0.2);"></div>
+          <div style="display:flex; gap:8px;">
+            <div style="background:rgba(82,183,136,0.04); border:1px solid rgba(82,183,136,0.12); border-radius:4px; padding:8px 11px; text-align:center; min-width:132px; max-width:145px;">
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:8px; color:var(--accent-green); letter-spacing:0.08em; margin-bottom:2px;">VP OF FINANCE</div>
+              <div style="font-size:11px; color:var(--text-primary); font-weight:500;">Michael Golden</div>
+            </div>
+            <div style="background:rgba(82,183,136,0.04); border:1px solid rgba(82,183,136,0.12); border-radius:4px; padding:8px 11px; text-align:center; min-width:132px; max-width:145px;">
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:8px; color:var(--accent-green); letter-spacing:0.08em; margin-bottom:2px;">CORP CONTROLLER</div>
+              <div style="font-size:11px; color:var(--text-primary); font-weight:500;">Keith Moran</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div style="margin-top:28px; padding:16px 20px; background:rgba(230,57,70,0.06); border-radius:4px; border-left:3px solid var(--accent-red);">
+      <div style="font-size:13px; color:var(--text-secondary); line-height:1.75;">
+        <strong style="color:var(--text-primary);">What this means for InvestCorp:</strong> Every decision that affects your reporting, every pipeline number you see, every KPI dashboard, every communication about partner performance, and every narrative about execution progress routes through this structure. There is no independent oversight layer. There is no unbiased check. You are receiving the information this structure decides to give you — in the format, timing, and framing it chooses.
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+
+  <div class="phase-divider"></div>
+
+<!-- ─── 00: INVESTMENT RISK SUMMARY ─── -->
+  <div id="risk" class="phase-header" style="margin-top:0;">
+    <div class="phase-number">00</div>
+    <div class="phase-info">
+      <div class="phase-title">Investment Risk Summary</div>
+      <div class="phase-dates">The Core Question — Before You Review Anything Else</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <div style="background:rgba(255,214,10,0.03); border:1px solid rgba(255,214,10,0.12); border-radius:4px; padding:22px 28px; margin-bottom:20px; font-size:13.5px; color:var(--text-secondary); line-height:1.8;">
+    This is not a personnel dispute. It is a controls and governance issue. The operating system presented to InvestCorp — pipelines, KPIs, training cadence, national account strategy — did not exist before December 3, 2025. It was built by one operator under your investment timeline, attributed to existing leadership, and that operator was removed nine days after the system produced its first verifiable field results. Without independent verification, InvestCorp cannot reliably evaluate performance, validate forecasts, or allocate capital against the growth assumptions it has been shown.
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:8px;">
+    <div style="background:rgba(230,57,70,0.04); border:1px solid rgba(230,57,70,0.2); border-top:3px solid var(--accent-red); border-radius:4px; padding:22px;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--accent-red); text-transform:uppercase; margin-bottom:14px;">▲ With Operator Removed</div>
+      <div style="display:flex; flex-direction:column; gap:11px;">
+        <div style="font-size:12.5px; color:var(--text-secondary); padding-left:12px; border-left:2px solid rgba(230,57,70,0.3);">Reporting integrity degrades immediately. The only person building verified KPI definitions, tracking enforcement, and Salesforce adoption accountability is gone. You receive summaries. You cannot drill into truth.</div>
+        <div style="font-size:12.5px; color:var(--text-secondary); padding-left:12px; border-left:2px solid rgba(230,57,70,0.3);">13 partner companies across 9 states revert to a single-threaded communication lane through VP Sales — the same lane that has been creating latency, information loss, and accountability gaps since day one.</div>
+        <div style="font-size:12.5px; color:var(--text-secondary); padding-left:12px; border-left:2px solid rgba(230,57,70,0.3);">Your 90-Day Value Creation plan becomes ownerless. The playbook, Skool academy, coaching cadence, and KPI infrastructure had one builder. That person is now gone.</div>
+        <div style="font-size:12.5px; color:var(--text-secondary); padding-left:12px; border-left:2px solid rgba(230,57,70,0.3);">Ramp stalls before a full cycle completes. The academy launched Feb 6. Week-one execution began Feb 9. Terminated before a single feedback loop could stabilize.</div>
+        <div style="font-size:12.5px; color:var(--text-secondary); padding-left:12px; border-left:2px solid rgba(230,57,70,0.3);">Governance concentration increases. All execution decisions, reporting narratives, and partner communications route through the same family-linked control stack you have already been pressing for clarity on since January.</div>
+      </div>
+    </div>
+    <div style="background:rgba(82,183,136,0.04); border:1px solid rgba(82,183,136,0.2); border-top:3px solid var(--accent-green); border-radius:4px; padding:22px;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--accent-green); text-transform:uppercase; margin-bottom:14px;">▼ With Operator Retained</div>
+      <div style="display:flex; flex-direction:column; gap:11px;">
+        <div style="font-size:12.5px; color:var(--text-secondary); padding-left:12px; border-left:2px solid rgba(82,183,136,0.3);">Verified, auditable operating cadence becomes real. Weekly scorecards, KPI definitions, partner coaching logs, and rep activity data in a format you can verify — not interpret.</div>
+        <div style="font-size:12.5px; color:var(--text-secondary); padding-left:12px; border-left:2px solid rgba(82,183,136,0.3);">Partner trust is already established across Arapahoe, Premier, Jarrett Fire, Northeast, Regional, and TEC Carolinas. Documented adoption. Not narrative.</div>
+        <div style="font-size:12.5px; color:var(--text-secondary); padding-left:12px; border-left:2px solid rgba(82,183,136,0.3);">Build-out aligns precisely with your own 90-Day Value Creation plan. The work <em>is</em> the plan. Not a version of it. The plan itself — already in motion.</div>
+        <div style="font-size:12.5px; color:var(--text-secondary); padding-left:12px; border-left:2px solid rgba(82,183,136,0.3);">One accountable owner for 30/60/90 deliverables — reporting to COO, not through the family-linked control stack, with direct InvestCorp sponsor visibility.</div>
+        <div style="font-size:12.5px; color:var(--text-secondary); padding-left:12px; border-left:2px solid rgba(82,183,136,0.3);">Field adoption was already happening. 10 verified rep wins across 6 companies — in the first 9 days. That momentum stops the moment continuity is broken.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── 01: PRE-HIRE ─── -->
+  <div id="phase01" class="phase-header">
+    <div class="phase-number">01</div>
+    <div class="phase-info">
+      <div class="phase-title">Pre-Hire Consulting Phase</div>
+      <div class="phase-dates">November 2025 — The Diagnosis</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="event type-gold">
+      <div class="event-card">
+        <div class="event-date">November 2025</div>
+        <div class="event-title">Extended Interview — Diagnosing Gaps &amp; Presenting the Game Plan</div>
+        <div class="event-detail">
+          Performed a full diagnostic of Guardian's sales operation during the interview process. Identified core constraints: no consistent KPIs, no ramp system, no scalable training, reps without role clarity. Presented a complete national-scope solution — the exact plan that would later become "Guardian 2.0."
+          <br><br>
+          <strong>Critical note:</strong> The job posting was originally for a regional manager. The role was redefined to a national Director of Sales Training during this conversation when the solution was recognized as national-scope. Title was formally changed to reflect this. That expansion — from regional to national — happened in this room, based on this presentation.
+        </div>
+        <span class="evidence-tag">Google Doc with version history (dated)</span>
+        <span class="evidence-tag">Follow-up emails during hiring process</span>
+        <span class="evidence-tag">Offer letter — title: Director of Sales Training</span>
+      </div>
+    </div>
+
+    <div class="event type-amber">
+      <div class="event-card">
+        <div class="event-date">November 2025</div>
+        <div class="event-title">First Red Flag: Tayler and Ray Not Aligned Before Day 1</div>
+        <div class="event-detail">
+          During the interview, Tayler and Ray held conflicting visions of the model. Ray wanted partners to be fully responsible for rep performance. Tayler wanted control and a dedicated technical trainer (Seth) nationally. A solution to implement both was proposed and they agreed — then neither followed through, leading to confusion from the first week. <strong>This misalignment would repeat throughout the entire engagement without ever being resolved.</strong>
+        </div>
+        <span class="evidence-tag">Interview notes / emails</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── 02: DAY ONE ─── -->
+  <div id="phase02" class="phase-header">
+    <div class="phase-number">02</div>
+    <div class="phase-info">
+      <div class="phase-title">Day One — The Assignment &amp; The InvestCorp Session</div>
+      <div class="phase-dates">December 2 – 3, 2025</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="event type-gold">
+      <div class="event-card">
+        <div class="event-date">December 2, 2025 — 1:20 PM — The Day Before Day 1</div>
+        <div class="event-title">Homework Assignment: Build Everything That Will Be Shown to InvestCorp Tomorrow</div>
+        <div class="event-detail">
+          At 1:20 PM on December 2nd — the day before the start date — Tayler sent a formal written assignment: build the pitch deck, 30-day playbook, Skool community, KPIs, scripts, objection handling, and meeting frameworks. The mandate was comprehensive, national in scope, and explicit.
+          <br><br>
+          <strong>The next morning, December 3rd, the InvestCorp Value Creation Session took place.</strong> The deck dated December 3rd lists the exact same priorities: repeatable sales process, KPI structure, systematic training and onboarding, GTM improvement. These are word-for-word the deliverables assigned 18 hours earlier. The "current state" InvestCorp was shown that morning was the future state being assigned that evening.
+        </div>
+        <span class="evidence-tag">EX-003 — Homework assignment email, Dec 2, 2025 1:20 PM</span>
+        <span class="evidence-tag">EX-004 — Lincoln GFS Value Creation Deck, Dec 3, 2025</span>
+      </div>
+    </div>
+
+    <div class="event type-amber">
+      <div class="event-card">
+        <div class="event-date">December 3, 2025 — InvestCorp Dinner</div>
+        <div class="event-title">Ray Misrepresents Role to VK at InvestCorp Dinner — Then Confirms It Privately</div>
+        <div class="event-detail">
+          At the InvestCorp dinner, a VK contact asked about the role. Ray answered before there was a chance to respond, introducing the position as "regional manager" — not Director of Sales Training. When asked privately afterward, Ray confirmed he knew the actual role but said <em>"they don't need to know, it's not a big deal."</em>
+        </div>
+        <span class="evidence-tag">Witnessed directly — private conversation with Ray</span>
+      </div>
+    </div>
+
+    <div class="event type-blue">
+      <div class="event-card">
+        <div class="event-date">December 2025 — California Trip (RCM)</div>
+        <div class="event-title">In-Person at RCM — Tayler Sets Travel Priority Order in Writing</div>
+        <div class="event-detail">
+          Traveled to California for the RCM in-person visit. Diagnosed gaps, provided sales coaching, improved operations scheduling. Tayler gave the next travel priority order verbally and it was written down on the spot: <strong>(1) Tennessee / Jarrett Fire, (2) CJ at BTech, (3) Kellsie at Regional, (4) Arapahoe.</strong>
+          <br><br>
+          Tayler also emailed Michael and Keith while on-site to expedite the company credit card — formal acknowledgment that an active travel plan existed and was authorized.
+        </div>
+        <span class="evidence-tag">Notebook — handwritten priority order from Tayler</span>
+        <span class="evidence-tag">Tayler's CC email to Michael/Keith re: credit card</span>
+      </div>
+    </div>
+
+    <div class="event type-amber">
+      <div class="event-card">
+        <div class="event-date">December 2025 — RCM Christmas Party</div>
+        <div class="event-title">Ray Makes Remarks About Foreign Investors in Front of the Hire</div>
+        <div class="event-detail">
+          At the RCM Christmas party, Ray expressed frustration about an Arabic-language article announcing the acquisition to international markets — stating it made M&amp;A harder because "people want to buy from American people." Made an offhand comment about foreign investors directly in front of the new hire.
+        </div>
+        <span class="evidence-tag">Witnessed directly</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── 03: THE BUILD ─── -->
+  <div id="phase03" class="phase-header">
+    <div class="phase-number">03</div>
+    <div class="phase-info">
+      <div class="phase-title">The Build — Guardian 2.0 Academy</div>
+      <div class="phase-dates">December 29 – 31, 2025</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="event type-gold">
+      <div class="event-card">
+        <div class="event-date">December 29, 2025</div>
+        <div class="event-title">Full System Assigned — Arbitrary Wednesday Deadline</div>
+        <div class="event-detail">
+          The complete training system was formally assigned on 12/29 with a deadline of the coming Wednesday. Scripts, objections, KPIs, ramp framework, and full Guardian 2.0 Academy structure. The deadline was met.
+        </div>
+        <span class="evidence-tag">Assignment email — dated 12/29</span>
+        <span class="evidence-tag">Delivery confirmation email</span>
+      </div>
+    </div>
+
+    <div class="event type-gold">
+      <div class="event-card">
+        <div class="event-date">December 31, 2025</div>
+        <div class="event-title">Guardian 2.0 Full Playbook Delivered — On Deadline, On New Year's Eve</div>
+        <div class="event-detail">
+          The complete Guardian 2.0 Sales Academy was delivered December 31, 2025: full onboarding ramp system, KPI standards, call cadence structure, script library, objection handling training, pipeline stages framework, and Skool-based training platform architecture. Delivered in two days over the holiday week.
+          <br><br>
+          <strong>What happened next:</strong> Tayler spent 3+ weeks "reviewing" before providing any feedback. Travel was blocked during this review window. The system was then placed on her InvestCorp slide deck and presented as pre-existing infrastructure.
+        </div>
+        <span class="evidence-tag">Skool platform — date-stamped upload records</span>
+        <span class="evidence-tag">Delivery email — timestamped 12/31</span>
+        <span class="evidence-tag">Tayler's approval — delayed weeks into January</span>
+      </div>
+    </div>
+
+    <div class="event type-red">
+      <div class="event-card">
+        <div class="event-date">December 31, 2025 — January 2026</div>
+        <div class="event-title">Tayler Presents the System to InvestCorp — Deliberately Made "Confusing"</div>
+        <div class="event-detail">
+          Tayler placed the newly built 2.0 system on her InvestCorp slide deck as evidence of existing infrastructure. The slides copied directly from the submitted playbook and framed the future-state plan as current state. When confronted, Tayler explicitly said she <em>"wanted it to be confusing"</em> and didn't want the difference between current and future to be clear.
+          <br><br>
+          She also instructed that no one tell partners or reps this was "then vs. now" — they were to present it as Guardian standard practice that had always existed.
+        </div>
+        <span class="evidence-tag">Tayler's messages re: "confusing on purpose"</span>
+        <span class="evidence-tag">Side-by-side slide comparison available</span>
+        <span class="evidence-tag">InvestCorp meeting recording / notes</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── OBSTRUCTION STRIP ─── -->
+  <div id="obstruction" class="phase-header">
+    <div class="phase-number" style="font-size:28px;">OBS</div>
+    <div class="phase-info">
+      <div class="phase-title">The Pattern of Obstruction — Visualized</div>
+      <div class="phase-dates">Every time momentum built, something blocked it. This is not coincidence.</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <div style="margin-bottom:8px; overflow-x:auto;">
+    <div style="display:flex; gap:0; min-width:700px;">
+
+      <div style="flex:1; background:rgba(82,183,136,0.05); border:1px solid rgba(82,183,136,0.2); border-right:none; border-radius:4px 0 0 4px; padding:14px 16px; text-align:center;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-green); letter-spacing:0.12em; margin-bottom:6px;">DEC 31</div>
+        <div style="font-size:12px; color:var(--text-primary); font-weight:500;">Full system delivered</div>
+        <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">On deadline. Holiday week.</div>
+      </div>
+
+      <div style="width:2px; background:var(--accent-red); opacity:0.4; flex-shrink:0;"></div>
+
+      <div style="flex:1; background:rgba(230,57,70,0.05); border:1px solid rgba(230,57,70,0.2); border-left:none; border-right:none; padding:14px 16px; text-align:center;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-red); letter-spacing:0.12em; margin-bottom:6px;">JAN</div>
+        <div style="font-size:12px; color:var(--text-primary); font-weight:500;">Travel blocked ×3</div>
+        <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">Pre-authorized. Card issued. Still blocked.</div>
+      </div>
+
+      <div style="width:2px; background:var(--accent-red); opacity:0.4; flex-shrink:0;"></div>
+
+      <div style="flex:1; background:rgba(230,57,70,0.05); border:1px solid rgba(230,57,70,0.2); border-left:none; border-right:none; padding:14px 16px; text-align:center;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-red); letter-spacing:0.12em; margin-bottom:6px;">JAN</div>
+        <div style="font-size:12px; color:var(--text-primary); font-weight:500;">KPI deadline missed</div>
+        <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">Promised pre-InvestCorp. Still not delivered.</div>
+      </div>
+
+      <div style="width:2px; background:var(--accent-red); opacity:0.4; flex-shrink:0;"></div>
+
+      <div style="flex:1; background:rgba(230,57,70,0.05); border:1px solid rgba(230,57,70,0.2); border-left:none; border-right:none; padding:14px 16px; text-align:center;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-red); letter-spacing:0.12em; margin-bottom:6px;">JAN–FEB</div>
+        <div style="font-size:12px; color:var(--text-primary); font-weight:500;">Playbook "not approved"</div>
+        <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">Then used in investor slides. Then "make it like mine."</div>
+      </div>
+
+      <div style="width:2px; background:var(--accent-red); opacity:0.4; flex-shrink:0;"></div>
+
+      <div style="flex:1; background:rgba(230,57,70,0.05); border:1px solid rgba(230,57,70,0.2); border-left:none; border-right:none; padding:14px 16px; text-align:center;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-red); letter-spacing:0.12em; margin-bottom:6px;">FEB 6</div>
+        <div style="font-size:12px; color:var(--text-primary); font-weight:500;">System finally launches</div>
+        <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">10 verified rep wins in 9 days.</div>
+      </div>
+
+      <div style="width:2px; background:var(--accent-red); opacity:0.6; flex-shrink:0;"></div>
+
+      <div style="flex:1; background:rgba(230,57,70,0.1); border:1px solid rgba(230,57,70,0.35); border-left:none; border-radius:0 4px 4px 0; padding:14px 16px; text-align:center;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-red); letter-spacing:0.12em; margin-bottom:6px;">FEB 20</div>
+        <div style="font-size:12px; color:var(--text-primary); font-weight:500;">Terminated</div>
+        <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">No cause given. No examples provided.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="background:rgba(244,162,97,0.04); border:1px solid rgba(244,162,97,0.15); border-radius:4px; padding:14px 20px; margin-top:10px; font-size:12.5px; color:var(--text-secondary); line-height:1.7;">
+    <strong style="color:var(--accent-amber);">Pattern to note:</strong> Every obstruction followed a deliverable or forward momentum. Travel blocked after system was built. KPIs blocked before investor reporting was needed. Scripts disapproved but used on investor slides. Terminated nine days after public company launch with rep wins confirmed. This is not a series of management disagreements. This is a documented pattern.
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── 04: BLOCKED ─── -->
+  <div id="phase04" class="phase-header">
+    <div class="phase-number">04</div>
+    <div class="phase-info">
+      <div class="phase-title">Travel Blocked, KPIs Obstructed</div>
+      <div class="phase-dates">January 2026</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="event type-red">
+      <div class="event-card">
+        <div class="event-date">Early January 2026</div>
+        <div class="event-title">Travel Canceled Despite Written Pre-Authorization + Company Card</div>
+        <div class="event-detail">
+          After delivering the system, booked travel per Tayler's exact instruction at RCM: Jarrett Fire → BTech (CJ) → Kellsie at Regional → Arapahoe. Called only the sales reps — not partners — exactly as instructed. Tayler was visibly upset, saying she was "pissed."
+          <br><br>
+          When confronted, Tayler confirmed the travel plan was accurate and reps were the correct contacts — then questioned why there was no check-in before booking. No such requirement had ever been communicated. Travel was subsequently blocked three separate times despite prior written authorization and a company card specifically expedited for this purpose.
+        </div>
+        <span class="evidence-tag">Notebook — Tayler's handwritten priority order</span>
+        <span class="evidence-tag">Tayler's CC email expediting credit card</span>
+        <span class="evidence-tag">12/29 1:1 meeting notes</span>
+      </div>
+    </div>
+
+    <div class="event type-amber">
+      <div class="event-card">
+        <div class="event-date">January 2026</div>
+        <div class="event-title">KPI Tracking — Promised Before InvestCorp Meeting, Still Not Delivered at Launch</div>
+        <div class="event-detail">
+          KPI tracking in Salesforce was committed to by Tayler and Kaitlyn (Tayler's stepsister — no Salesforce background) before the first InvestCorp meeting. Not delivered. Deadline moved to Kickoff Call (Feb 6). Not delivered. By Feb 9–11, new KPI standards had been publicly announced to the entire company and all partners with no system to verify, track, or prove compliance.
+          <br><br>
+          <strong>This means:</strong> InvestCorp was told about a KPI accountability system that still did not functionally exist at time of public announcement.
+        </div>
+        <span class="evidence-tag">Email with original KPI deadline (pre-InvestCorp)</span>
+        <span class="evidence-tag">Kickoff notes — KPI tracking still unresolved</span>
+      </div>
+    </div>
+
+    <div class="event type-red">
+      <div class="event-card">
+        <div class="event-date">January 21, 2026</div>
+        <div class="event-title">InvestCorp Requests Drill-Down Reporting — Internal Reality Surfaces</div>
+        <div class="event-detail">
+          Raj Sheth follows up requesting funnel analysis by rep by week by month. Internal response drafted with Naomi's input: current tracking = ZoomInfo credits and GroupMe messages. Salesforce pipeline stages being rebuilt. Reps not using close dates. New system launches Feb 6.
+          <br><br>
+          <strong>This is the document that proves the system was not operational at the time of the InvestCorp meeting. It was being built.</strong>
+        </div>
+        <span class="evidence-tag">EX-GTM — Raj Sheth follow-up + internal response, Jan 21</span>
+      </div>
+    </div>
+
+    <div class="event type-red">
+      <div class="event-card">
+        <div class="event-date">January 2026</div>
+        <div class="event-title">Naomi's Investor Response Rewritten by Tayler — Direct Answers Removed</div>
+        <div class="event-detail">
+          Naomi drafted clear, direct answers to Raj's diligence questions with specific data points and timelines. Tayler rewrote the response, removing specifics and stating that "InvestCorp just needs to trust the process." When followed up about prioritizing getting this back to them, she said: <em>"They need to understand that I have a fulltime job, and they are not my priority right now."</em> And: <em>"A one hour call with them is like 40 hours worth of work."</em> She also stated: <em>"They are slow to understand, and I am tired of explaining."</em>
+          <br><br>
+          This is documented evidence of deliberate opacity in response to investor requests for operational clarity.
+        </div>
+        <span class="evidence-tag">EX-011 — Tayler's rewritten investor response (before/after)</span>
+      </div>
+    </div>
+
+    <div class="event type-blue">
+      <div class="event-card">
+        <div class="event-date">January 21, 2026</div>
+        <div class="event-title">Role Clarity Meeting — Org Chart Still "Not Approved"</div>
+        <div class="event-detail">
+          Requested a meeting with Tayler to get written role clarity: What decisions am I empowered to make? What is the approval process? When can I run meetings independently?
+          <br><br>
+          No clear answers given. When the org chart contradiction was raised — "Playbook creation and enforcement" listed under VP Sales while also listed under Director of Sales Training — Tayler refused to email the org chart because it was "not approved." HR could not share it either. The first approved version was seen simultaneously by Naomi and InvestCorp.
+        </div>
+        <span class="evidence-tag">Jan 21 meeting notes — Teams chat record</span>
+        <span class="evidence-tag">EX-005 — Org chart screenshot, timestamped Jan 21, 10:35 AM</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── 05: LAUNCH ─── -->
+  <div id="phase05" class="phase-header">
+    <div class="phase-number">05</div>
+    <div class="phase-info">
+      <div class="phase-title">System Launch — Results Begin Immediately</div>
+      <div class="phase-dates">February 6 – 11, 2026</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="event type-gold">
+      <div class="event-card">
+        <div class="event-date">February 6, 2026</div>
+        <div class="event-title">Guardian 2.0 Kickoff — Entire Company + All Partners, First Time Ever</div>
+        <div class="event-detail">
+          Ran the all-company kickoff introducing Guardian 2.0 to every rep and partner simultaneously. Partners were included at the initiative of the Director of Sales Training — Tayler's original plan was reps-only. Including partners prevented misinformation and created alignment that would have been impossible through the normal translation chain.
+          <br><br>
+          Ray attended and asked a KPI question during the presentation — apparent he was not aware of the standards before the public announcement. Feedback from Ray, Tayler, and Valerie (NASCO) was positive. This was the first time many reps had ever been in the same room as their colleagues.
+        </div>
+        <span class="evidence-tag">EX-VID — Kickoff call recording, Feb 6</span>
+      </div>
+    </div>
+
+    <div class="event type-gold">
+      <div class="event-card">
+        <div class="event-date">February 9, 2026 — Full Day</div>
+        <div class="event-title">Individual Rep KPI Alignment — Every Rep, One by One</div>
+        <div class="event-detail">
+          Spent the entire day in 1:1s with every sales rep: new KPIs, objection handling, role clarity. Multiple reps admitted they did not know what was expected of them until this conversation. Many were doing the job with no defined standard. The day was direct, kind, and overwhelmingly well-received.
+        </div>
+        <span class="evidence-tag">Chat/transcript summaries — Feb 9</span>
+      </div>
+    </div>
+
+    <div class="event type-gold">
+      <div class="event-card">
+        <div class="event-date">February 10, 2026</div>
+        <div class="event-title">Full Day Group Coaching — All Teams. RCM Pushes Back, Standards Held.</div>
+        <div class="event-detail">
+          Led group coaching with RCM, Jarrett Fire, Arapahoe, and BTech back-to-back. RCM pushed back hardest — wanting special exemptions from universal KPI standards. After 45 minutes, their objections were each addressed individually. Tayler joined late and undermined the session by asking if they thought the KPIs were achievable.
+          <br><br>
+          Afterward, Tayler privately advocated for special RCM treatment. The response: standards are either universal or they don't exist. We can hold the line or redefine everything — pick one. Tayler chose to hold the line but was visibly displeased. Christian (RCM) called before and after to complain — but had already confirmed the KPIs were achievable during the California visit.
+        </div>
+        <span class="evidence-tag">Feb 10 coaching transcript — Teams chat</span>
+      </div>
+    </div>
+
+    <div class="event type-gold">
+      <div class="event-card">
+        <div class="event-date">February 11, 2026</div>
+        <div class="event-title">First Full-Company Group Sales Meeting — Culture Shift Visible</div>
+        <div class="event-detail">
+          Led the first full-team sales meeting with all reps across all partner companies together. Structured around team culture, rep wins, and accountability cadence. Multiple reps shared wins directly attributable to coaching. All teams engaged with the new standards. Excitement was genuine and documented.
+        </div>
+        <span class="evidence-tag">Meeting recording / transcript</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINS GRID -->
+  <div style="margin: 28px 0 12px;">
+    <div style="font-family:'Playfair Display',serif; font-size:18px; color:var(--text-primary); margin-bottom:6px;">Verified Rep Wins — First 9 Days of Execution</div>
+    <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-secondary); margin-bottom:16px;">Feb 6–20, 2026 · Before-and-after behavioral change documented in real time</div>
+    <div class="wins-grid">
+      <div class="win-card">
+        <div class="win-rep">Shannon Whitaker — Northeast</div>
+        <div class="win-desc">Best month on record. Zero structured coaching existed before. Went from cold call paralysis to booked meetings within days. Value-based selling + follow-up training = new closed deals. Confirmed in her own words.</div>
+      </div>
+      <div class="win-card">
+        <div class="win-rep">Kellsie Riley — Regional Fire</div>
+        <div class="win-desc">First independent meeting after 7 months in role. Closed the deal same day using the new method. Travel to visit her was pre-authorized then canceled. She got results anyway — remotely.</div>
+      </div>
+      <div class="win-card">
+        <div class="win-rep">Haley Davis — Jarrett Fire</div>
+        <div class="win-desc">3-year top performer. First rep to fully test the new training. Closed same day at a higher price than a competitor — a first in the company's history. This had never happened before.</div>
+      </div>
+      <div class="win-card">
+        <div class="win-rep">Joslyn Jarrett — Jarrett Fire</div>
+        <div class="win-desc">Booked 11 meetings in her first week using the direct assumptive follow-up method. Zero structured coaching had existed before this engagement.</div>
+      </div>
+      <div class="win-card">
+        <div class="win-rep">Jamisen Buccino — Arapahoe</div>
+        <div class="win-desc">1 year in role. Zero prior structured enablement. In the first real coaching session, requested play-by-plays of every technique. Calls that were previously "about the weather" — now generating pipeline activity.</div>
+      </div>
+      <div class="win-card">
+        <div class="win-rep">Landon Slemp — Premier</div>
+        <div class="win-desc">Had been paralyzed on cross-sell calls with no framework. Scripts and coaching gave him language and confidence immediately. His words: "exactly what I've been looking for in support."</div>
+      </div>
+      <div class="win-card">
+        <div class="win-rep">CJ Aguaylo — B-Tech</div>
+        <div class="win-desc">After coaching, independently advocated for his own product training and arranged field ride-alongs with technicians. Concrete self-directed outcome — no prompting required.</div>
+      </div>
+      <div class="win-card">
+        <div class="win-rep">Chad Krogh — RCM</div>
+        <div class="win-desc">First independent meeting after 8 months in role. The follow-up approach previously considered "too aggressive" by Tayler became the new standard — because it produced results.</div>
+      </div>
+      <div class="win-card">
+        <div class="win-rep">Shelby Bradford — TEC Carolinas</div>
+        <div class="win-desc">Adopted door-knock follow-up when calls and email went unanswered. Generating consistent new meeting activity from a previously stalled pipeline.</div>
+      </div>
+      <div class="win-card">
+        <div class="win-rep">Independence — Full Team</div>
+        <div class="win-desc">The VP of Sales didn't know this team had reps before this engagement. Full team attended optional calls voluntarily. Stayed 2+ hours past schedule. Requested the in-person visit by name. Kevin attended optional leadership calls.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── 06: TERMINATION ─── -->
+  <div id="phase06" class="phase-header">
+    <div class="phase-number">06</div>
+    <div class="phase-info">
+      <div class="phase-title">The Pivot — Termination Without Cause</div>
+      <div class="phase-dates">February 11 – 20, 2026</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="event type-amber">
+      <div class="event-card">
+        <div class="event-date">February 11 — Same Day as First Team Meeting</div>
+        <div class="event-title">Tayler Calls in Panic: "That's Not My Problem. It's Not My Money."</div>
+        <div class="event-detail">
+          Immediately after the first successful group coaching call, Tayler called urgently. Ray wanted travel on the calendar immediately. Tayler admitted: (1) she disagreed with the timing, (2) she had no plan, (3) she could not answer any question about purpose, destination, or intended outcome.
+          <br><br>
+          When asked what would happen to the unresolved KPI tracking, product videos, and March training prep during travel, Tayler said: <em>"That's not my problem. It's not my money. Ray wants this on the calendar."</em>
+          <br><br>
+          A solution was proposed: go to Independence independently while Tayler handles other visits. Tayler then revealed she had withheld the fact that Independence had specifically requested the Director of Sales Training by name — having framed the visit as a "learning opportunity" rather than a partner pull-request.
+        </div>
+        <span class="evidence-tag">Phone call — Feb 11, same day as first team meeting</span>
+      </div>
+    </div>
+
+    <div class="event type-blue">
+      <div class="event-card">
+        <div class="event-date">February 11 — After the Call</div>
+        <div class="event-title">Recap Email Sent Immediately: Everything Documented, Independence Trip Confirmed</div>
+        <div class="event-detail">
+          Within minutes of the phone call, sent Tayler a follow-up email documenting everything discussed: the agreed Independence trip, the Michael call already in motion, and the open to-do list (KPI tracking, product videos, March prep) flagged as momentum risks. Sent because Tayler had stated she needs things in writing.
+        </div>
+        <span class="evidence-tag">Recap email — timestamped Feb 11</span>
+      </div>
+    </div>
+
+    <div class="event type-red">
+      <div class="event-card">
+        <div class="event-date">February 11 — Tayler's Reply</div>
+        <div class="event-title">Tayler Reframes the Resolved Conversation as "Resistant to Travel"</div>
+        <div class="event-detail">
+          Despite having agreed on the phone that timing was not ideal and that she had no travel plan, Tayler's email reply framed the same conversation as evidence of being "resistant to travel" and not a team player. A same-day reply was sent confirming the Independence trip, the Michael scheduling call, and the open to-do list. Tayler did not dispute any factual point in the reply.
+          <br><br>
+          <strong>The email chain was fully resolved in writing before Ray's call that evening.</strong>
+        </div>
+        <span class="evidence-tag">Tayler's mischaracterizing email</span>
+        <span class="evidence-tag">Same-day reply — full resolution documented</span>
+      </div>
+    </div>
+
+    <div class="event type-red">
+      <div class="event-card">
+        <div class="event-date">February 11 — Evening (After Written Resolution)</div>
+        <div class="event-title">Ray Books Surprise 1:1 — Accuses of Being "Resistant to Travel" Despite Written Email Confirming Otherwise</div>
+        <div class="event-detail">
+          Without warning — and after the possible confusion had already been resolved in writing — Ray booked a direct sync, bypassing the communication structure Tayler had enforced for months. On the call, Ray opened by saying "this is about your career" and accused the Director of Sales Training of being "resistant to travel" — information he received only through Tayler, which had already been made clear in writing before he called. Ray repeated the "resistant" label throughout the call.
+          <br><br>
+          Near the end, he acknowledged he had not read the email thread because he does not read emails longer than 6 lines — but stated he was glad travel was not being resisted. He came to the conclusion Tayler had explained it to him but that he may not have understood the vision for the system — a vision and system already presented to InvestCorp on slides, to all partners, and to the whole company on the kickoff call.
+          <br><br>
+          He then asked for a presentation of the system and, after hearing it, confirmed alignment all along — he had previously assumed Skool was "just a bunch of book work." A thank-you email was sent quoting his own advice verbatim.
+        </div>
+        <span class="evidence-tag">Ray/Naomi call — Teams chat record</span>
+        <span class="evidence-tag">Follow-up email quoting Ray's advice verbatim</span>
+        <span class="evidence-tag">Written resolution pre-dated this call</span>
+      </div>
+    </div>
+
+    <div class="event type-gold">
+      <div class="event-card">
+        <div class="event-date">February 13, 2026</div>
+        <div class="event-title">Independence Trip Confirmed for March 2 — Exactly What Ray Asked For</div>
+        <div class="event-detail">
+          Email sent to Independence team confirming travel for the week of March 2. Michael confirmed dates. Aaron, Kevin, Jamie, and others had attended multiple coaching calls voluntarily. Travel was on the calendar — exactly as Ray had requested.
+        </div>
+        <span class="evidence-tag">Email to Independence team — Feb 13</span>
+      </div>
+    </div>
+
+    <div class="event type-red">
+      <div class="event-card">
+        <div class="event-date">~February 20, 2026</div>
+        <div class="event-title">Terminated — With Two Stated Reasons, No Examples Given</div>
+        <div class="event-detail">
+          Called into a meeting with Tayler and Don (HR). Two reasons were given: (1) "expectations" and (2) "leadership alignment." When asked for a specific example of an unmet expectation — <strong>none was provided.</strong> When asked what "alignment" meant specifically — <strong>no example was given.</strong>
+          <br><br>
+          The question "are you happy here?" was asked. The answer was yes — supported with concrete wins from that same week. The call ended with a request to send an email outlining what was needed to resolve the situation.
+          <br><br>
+          At the time of termination: the first group coaching session had just run successfully; the Independence trip was booked for March 2; reps were having their best months on record; and optional leadership collaboration calls had senior partners attending voluntarily for the first time in company history.
+          <br><br>
+          Skool member records show a cluster of "Churned: Feb 20, 2026" entries — members who joined Feb 6, removed that day.
+        </div>
+        <span class="evidence-tag">Termination call — no examples of failure provided</span>
+        <span class="evidence-tag">No written cause delivered</span>
+        <span class="evidence-tag">EX-SKL — Skool churn cluster, Feb 20</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── THEN VS NOW ─── -->
+  <div id="thenvsnow" class="phase-header">
+    <div class="phase-number" style="font-size:28px;">T/N</div>
+    <div class="phase-info">
+      <div class="phase-title">Then vs. Now — What Existed vs. What Was Built</div>
+      <div class="phase-dates">Before December 3, 2025 · After February 20, 2026</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <table class="summary-table" style="margin-bottom:8px;">
+    <thead>
+      <tr>
+        <th style="width:22%">Area</th>
+        <th style="width:35%">Before Dec 3, 2025</th>
+        <th style="width:35%">After Feb 20, 2026 — 9 Days Post-Launch</th>
+        <th style="width:8%">Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Sales Playbook</strong></td>
+        <td style="color:var(--accent-red);">Legacy scripts producing hang-ups. Reps running 50–100 dials/day with zero conversion. One rep gave up and came to Naomi asking for help.</td>
+        <td style="color:var(--accent-green);">Full script library with objection handling, discovery framework, value-based selling, follow-up sequences. Immediately adopted by reps producing measurable results.</td>
+        <td><span class="status-chip chip-green">Naomi</span></td>
+      </tr>
+      <tr>
+        <td><strong>Rep Ramp</strong></td>
+        <td style="color:var(--accent-red);">No ramp system. No defined onboarding structure. At least 2 reps had their first independent meeting 7–8 months into employment.</td>
+        <td style="color:var(--accent-green);">30-day structured ramp: day-by-day plan, KPI definitions, Skool integration, coaching standards, meeting quality criteria.</td>
+        <td><span class="status-chip chip-green">Naomi</span></td>
+      </tr>
+      <tr>
+        <td><strong>KPI Tracking</strong></td>
+        <td style="color:var(--accent-red);">ZoomInfo credits and GroupMe messages. No standardized definitions. Close dates not being used. Stages being rebuilt at time of investor meeting.</td>
+        <td style="color:var(--accent-green);">Full KPI framework defined, announced, and adopted publicly on Feb 6. Tracking architecture designed — blocked at implementation by admin bottleneck.</td>
+        <td><span class="status-chip chip-amber">Blocked</span></td>
+      </tr>
+      <tr>
+        <td><strong>Training Platform</strong></td>
+        <td style="color:var(--accent-red);">Did not exist. No structured digital training resource for any partner company.</td>
+        <td style="color:var(--accent-green);">Guardian Fire Safety Academy on Skool. Modules, scripts, objection library, role-play assets, discovery framework. Launched Feb 6. Members removed Feb 20.</td>
+        <td><span class="status-chip chip-green">Naomi</span></td>
+      </tr>
+      <tr>
+        <td><strong>Partner Coaching</strong></td>
+        <td style="color:var(--accent-red);">No partner-level coaching program existed. VP of Sales did not know Independence Fire had a sales team.</td>
+        <td style="color:var(--accent-green);">Active coaching across 6+ partners. Rep-specific 1:1s with transcripts. Group calls with voluntary partner leadership attendance. Independence trip confirmed for March 2.</td>
+        <td><span class="status-chip chip-green">Naomi</span></td>
+      </tr>
+      <tr>
+        <td><strong>Org Chart</strong></td>
+        <td style="color:var(--accent-red);">Did not exist in approved form. HR could not share it. Never reconciled between Ray and Tayler's competing visions.</td>
+        <td style="color:var(--accent-red);">First approved version seen simultaneously by Naomi and InvestCorp — investors and the operator saw it for the first time at the same moment.</td>
+        <td><span class="status-chip chip-red">Unresolved</span></td>
+      </tr>
+      <tr>
+        <td><strong>National Accounts</strong></td>
+        <td style="color:var(--accent-red);">No structured national accounts strategy. No vendor packet. No executive development model.</td>
+        <td style="color:var(--accent-amber);">Two-track model built: subcontractor pipeline + executive relationship development. Vendor packet drafted. Authority to execute never granted.</td>
+        <td><span class="status-chip chip-amber">Blocked</span></td>
+      </tr>
+      <tr>
+        <td><strong>Investor Reporting</strong></td>
+        <td style="color:var(--accent-red);">No verifiable pipeline reporting. Tayler unable to pull reports at InvestCorp meeting. Jarrett Fire pipeline model copied as placeholder.</td>
+        <td style="color:var(--accent-amber);">KPI framework ready. Governance structure designed. Blocked by Salesforce admin control and lack of independent oversight.</td>
+        <td><span class="status-chip chip-amber">Blocked</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── 07: STRUCTURAL RISKS ─── -->
+  <div id="risks" class="phase-header">
+    <div class="phase-number">07</div>
+    <div class="phase-info">
+      <div class="phase-title">Structural Business Risks — For Investor Review</div>
+      <div class="phase-dates">Systemic · Ongoing · Unresolved</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>Issue</th>
+        <th>Evidence</th>
+        <th>Business Risk</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>CEO's daughter (Tayler Misfeldt) reports directly to CEO — no independent oversight layer</td>
+        <td>Org chart — no unbiased party in reporting chain</td>
+        <td>All VP-level failures filter through one biased channel. No accountability loop exists. Every investor communication is shaped by this structure.</td>
+        <td><span class="status-chip chip-red">Active</span></td>
+      </tr>
+      <tr>
+        <td>CEO's wife (Patti Wiser) manages Salesforce and reporting</td>
+        <td>Role assignment — no relevant technical background</td>
+        <td>The qualified Director of Technology reports to Patti (unqualified). Investor reporting integrity is structurally unverifiable.</td>
+        <td><span class="status-chip chip-red">Active</span></td>
+      </tr>
+      <tr>
+        <td>CEO's stepdaughter (Kaitlyn Perreira) controls admin + Salesforce data access</td>
+        <td>Cannot answer CRM questions; no Salesforce background</td>
+        <td>KPI tracking blocked 60+ days through this bottleneck. Every data request routes through an unqualified gatekeeper with a family interest in the outcome.</td>
+        <td><span class="status-chip chip-red">Active</span></td>
+      </tr>
+      <tr>
+        <td>Yasamen (Ali's niece, RCM) placed in undefined national role after failing in prior role</td>
+        <td>Tayler's stated intent to build role around her; asked Director to make it work</td>
+        <td>Unqualified person in national-scope role undermines growth plan credibility. Decisions about this hire are being made for relationship reasons, not performance reasons.</td>
+        <td><span class="status-chip chip-amber">Ongoing</span></td>
+      </tr>
+      <tr>
+        <td>Numbers misrepresented at InvestCorp meeting — leadership later confirmed intent</td>
+        <td>Christian's 1.2M figure mathematically impossible in stated timeframe. Tayler switched screens mid-presentation. Leadership expressed pride Raj did not notice.</td>
+        <td>Capital allocation decisions may have been made on fabricated data. This is not a rounding error — it is a deliberate construction.</td>
+        <td><span class="status-chip chip-red">Unresolved</span></td>
+      </tr>
+      <tr>
+        <td>KPI system presented as pre-existing infrastructure — built Dec 31</td>
+        <td>Skool timestamps; Dec 31 delivery email; Dec 2 assignment email; Dec 3 InvestCorp deck</td>
+        <td>The "current state" shown to InvestCorp was the future state under construction. Four timestamped documents confirm this — all verifiable.</td>
+        <td><span class="status-chip chip-red">Misrepresentation</span></td>
+      </tr>
+      <tr>
+        <td>No working pipeline tracking — Jarrett Fire model used as placeholder</td>
+        <td>Tayler unable to pull reports at InvestCorp meeting</td>
+        <td>Revenue forecasting without pipeline integrity is estimation. March training is at risk. Growth assumptions InvestCorp was shown cannot be verified.</td>
+        <td><span class="status-chip chip-amber">Unresolved</span></td>
+      </tr>
+      <tr>
+        <td>All communication routes exclusively through Tayler to Ray</td>
+        <td>No leadership sync meetings; partners blocked from direct contact; documented fear of speaking up</td>
+        <td>Every decision made on Tayler's characterization of events. Culture of fear is real, documented, and will prevent honest signal in any conversation she is involved in scheduling.</td>
+        <td><span class="status-chip chip-red">Active</span></td>
+      </tr>
+      <tr>
+        <td>Org chart designed as a circle — "everyone is responsible"</td>
+        <td>Tayler's stated rationale: share accountability, not own results</td>
+        <td>No single point of accountability for any outcome. Impossible to evaluate, reward, correct, or hold anyone responsible. This design is by intention.</td>
+        <td><span class="status-chip chip-amber">By Design</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── 08: REPRESENTATION VS REALITY ─── -->
+  <div id="matrix" class="phase-header">
+    <div class="phase-number">08</div>
+    <div class="phase-info">
+      <div class="phase-title">Representation vs. Reality</div>
+      <div class="phase-dates">What InvestCorp Was Shown vs. What the Evidence Proves</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <table class="summary-table" style="margin-bottom:8px;">
+    <thead>
+      <tr>
+        <th style="width:20%">What Was Represented</th>
+        <th style="width:32%">Evidenced Reality</th>
+        <th style="width:24%">Business Impact</th>
+        <th style="width:8%">Risk</th>
+        <th style="width:16%">Verify With</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>"The playbook exists — reps just need to use it."</strong></td>
+        <td>No rep including Tayler's own RCM team was using the legacy scripts. Scripts generated hang-ups. One rep ran 50–100 dials/day, gave up, and came to Naomi for help. The new playbook was "not approved" for use.</td>
+        <td>Zero-output ramp. High activity, no conversion. Ramp time extended far beyond 90 days across most partners.</td>
+        <td><span class="status-chip chip-red">HIGH</span></td>
+        <td style="font-size:11.5px; color:var(--text-secondary);">Kellsie Riley, CJ (gave up), Jamisen, Haley</td>
+      </tr>
+      <tr>
+        <td><strong>"The system is operational and scalable."</strong></td>
+        <td>Jan 21 internal response: tracking = ZoomInfo credits + GroupMe. Salesforce stages being rebuilt. Close dates unused. New system launches Feb 6 — weeks after presented as operational.</td>
+        <td>InvestCorp made decisions based on a maturity representation that was inaccurate. Forecast integrity cannot be verified.</td>
+        <td><span class="status-chip chip-red">HIGH</span></td>
+        <td style="font-size:11.5px; color:var(--text-secondary);">EX-GTM — Jan 21 response to Raj</td>
+      </tr>
+      <tr>
+        <td><strong>"Ramp timeline is performing as expected."</strong></td>
+        <td>At least 2 reps reported first independent meeting 7–8 months into employment. Reps with 1+ year tenure freezing on cold calls. Ramp was indefinite without structured enablement.</td>
+        <td>Growth targets built on assumed ramp efficiency are unreliable. Partner investment decisions carry higher risk than disclosed.</td>
+        <td><span class="status-chip chip-red">HIGH</span></td>
+        <td style="font-size:11.5px; color:var(--text-secondary);">Pull first-meeting dates from Salesforce. Map against hire dates.</td>
+      </tr>
+      <tr>
+        <td><strong>"Roles are clear and partners understand accountability."</strong></td>
+        <td>Org chart never existed in approved form. HR could not share it. First approved version seen simultaneously by Naomi and InvestCorp. Tayler and Ray held conflicting visions — never reconciled.</td>
+        <td>Accountability gaps across 13 partners. Everything routes through a 3-hop translation chain — creating latency and information loss at every step.</td>
+        <td><span class="status-chip chip-red">HIGH</span></td>
+        <td style="font-size:11.5px; color:var(--text-secondary);">EX-005 — org chart screenshots</td>
+      </tr>
+      <tr>
+        <td><strong>"Meeting numbers were accurate."</strong></td>
+        <td>Numbers were deliberately constructed to be difficult to question. Christian's 1.2M figure is mathematically impossible in the stated timeframe. Leadership later expressed pride that Raj did not notice.</td>
+        <td>Capital allocation decisions made on data that cannot be independently verified and may not represent actual operating performance.</td>
+        <td><span class="status-chip chip-red">HIGH</span></td>
+        <td style="font-size:11.5px; color:var(--text-secondary);">Raw Salesforce export. Christian Ryan. Independent CRM audit.</td>
+      </tr>
+      <tr>
+        <td><strong>"The operator was resistant to travel."</strong></td>
+        <td>Three trips booked per Tayler's own pre-authorization and priority list. Travel reversed post-holiday. Ray called based on this framing — admitted he had not read the email chain because he doesn't read emails longer than 6 lines.</td>
+        <td>Operator terminated in part based on a narrative directly contradicted by written documentation that Ray admittedly never read.</td>
+        <td><span class="status-chip chip-red">HIGH</span></td>
+        <td style="font-size:11.5px; color:var(--text-secondary);">EX-010 — travel prioritization email</td>
+      </tr>
+      <tr>
+        <td><strong>"Training will use Naomi's system once built."</strong></td>
+        <td>After delivery on a two-day deadline, Tayler spent 2 minutes on it, called it "not approved," then used it in InvestCorp slides. Weeks later: "make it like mine." Approval criteria were never defined.</td>
+        <td>Execution velocity reduced. Rep adoption confused. System cannot stabilize when what "approved" means changes retrospectively.</td>
+        <td><span class="status-chip chip-amber">MED</span></td>
+        <td style="font-size:11.5px; color:var(--text-secondary);">Delivery email timestamp vs. "not approved" response</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── 09: WORK PRODUCT LEDGER ─── -->
+  <div id="ledger" class="phase-header">
+    <div class="phase-number">09</div>
+    <div class="phase-info">
+      <div class="phase-title">Work Product Ledger — What Was Built &amp; When</div>
+      <div class="phase-dates">December 2, 2025 – February 20, 2026 · All dates timestamped and verifiable</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <table class="summary-table" style="margin-bottom:8px;">
+    <thead>
+      <tr>
+        <th style="width:13%">Date</th>
+        <th style="width:27%">Deliverable</th>
+        <th style="width:44%">Description</th>
+        <th style="width:16%">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Dec 2, 2025</td>
+        <td><strong>Homework Assignment</strong></td>
+        <td>First written mandate. Scripts, objections, role-play, academy build, KPIs, meeting framework. Written by Tayler; executed by Naomi. This is the origin document.</td>
+        <td><span class="status-chip chip-green">Delivered</span></td>
+      </tr>
+      <tr>
+        <td>Dec 2025–Jan 2026</td>
+        <td><strong>Guardian Fire Safety Academy (Skool)</strong></td>
+        <td>Full training academy: structured modules, branded chapters, scripts, objection library, discovery framework, role-play assets, onboarding structure.</td>
+        <td><span class="status-chip chip-blue">Launched Feb 6</span></td>
+      </tr>
+      <tr>
+        <td>Dec 31, 2025</td>
+        <td><strong>Guardian 2.0 Standards Document</strong></td>
+        <td>Core operating standards. Share request timestamped Dec 31. Gary created Canva-branded logos same day. Not pre-existing.</td>
+        <td><span class="status-chip chip-green">Built / Delivered</span></td>
+      </tr>
+      <tr>
+        <td>Jan 2026</td>
+        <td><strong>2026 Sales Playbook — 30-Day Ramp</strong></td>
+        <td>Day-by-day ramp plan, scripts, KPI definitions, Skool integration, coaching standards, meeting quality criteria.</td>
+        <td><span class="status-chip chip-amber">Delayed — Approval Loop</span></td>
+      </tr>
+      <tr>
+        <td>Jan–Feb 2026</td>
+        <td><strong>Rep 1:1 Coaching System + Transcripts</strong></td>
+        <td>Structured 1:1 framework: agenda, scorecard, commitment tracking, prep. Transcripts from coaching calls used as training assets across all partners.</td>
+        <td><span class="status-chip chip-blue">Live — Week of Feb 9</span></td>
+      </tr>
+      <tr>
+        <td>Jan 20–21, 2026</td>
+        <td><strong>National Accounts Strategy</strong></td>
+        <td>Two-track model: subcontractor pipeline + executive relationship development. Vendor packet to standardize partner onboarding.</td>
+        <td><span class="status-chip chip-amber">Blocked — Authority Not Granted</span></td>
+      </tr>
+      <tr>
+        <td>Jan 21, 2026</td>
+        <td><strong>KPI / Governance Framework for InvestCorp</strong></td>
+        <td>Structured response to Raj's diligence request: funnel reporting, rep-level drilldown, stage definitions, close-date standards, pipeline rebuild plan.</td>
+        <td><span class="status-chip chip-amber">Draft Prepared — Partially Shared</span></td>
+      </tr>
+      <tr>
+        <td>Jan 26, 2026</td>
+        <td><strong>Weekly Operating Cadence Architecture</strong></td>
+        <td>Full weekly calendar: 1:1 blocks, partner group calls, leadership meetings, deal review cadence across all time zones.</td>
+        <td><span class="status-chip chip-blue">Implemented Feb</span></td>
+      </tr>
+      <tr>
+        <td>Feb 2–5, 2026</td>
+        <td><strong>Kickoff Call Deck + Academy Slides</strong></td>
+        <td>Complete slide deck for Feb 6 kickoff. Built under last-minute direction reversals. Delivered on time under pressure.</td>
+        <td><span class="status-chip chip-green">Delivered Under Pressure</span></td>
+      </tr>
+      <tr>
+        <td>Feb 9–19, 2026</td>
+        <td><strong>Partner Field Coaching — Multi-State</strong></td>
+        <td>Live coaching across Jarrett Fire, Arapahoe, TEC Carolinas, Premier, Northeast, Regional Fire. Rep-specific. Measurable outcomes: meetings booked, pipeline movement, closed deals.</td>
+        <td><span class="status-chip chip-blue">Active — First Cycle Complete</span></td>
+      </tr>
+      <tr>
+        <td>Feb 10–19, 2026</td>
+        <td><strong>Partner Leadership Facilitation</strong></td>
+        <td>Cross-partner leadership alignment: Premier (Chad/Bridget), Independence (Kevin), Arapahoe (Bruce). Operating at integration layer — not just rep coaching.</td>
+        <td><span class="status-chip chip-blue">Active at Termination</span></td>
+      </tr>
+      <tr>
+        <td>Feb 11, 2026</td>
+        <td><strong>Independence Training Framework</strong></td>
+        <td>Turned "we should train" into: defined owner, dates, required prework, measurable outcomes. Trip confirmed for week of March 2.</td>
+        <td><span class="status-chip chip-green">Implemented</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── 10: PARTNER MAP ─── -->
+  <div id="partners" class="phase-header">
+    <div class="phase-number">10</div>
+    <div class="phase-info">
+      <div class="phase-title">Partner Coverage — Who to Talk To</div>
+      <div class="phase-dates">Contact directly. Do not route through current sales leadership. Do not allow prep calls.</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <div style="background:rgba(76,201,240,0.03); border:1px solid rgba(76,201,240,0.1); border-radius:4px; padding:18px 24px; margin-bottom:18px; font-size:13px; color:var(--text-secondary); line-height:1.75;">
+    The consistent response across every partner below: <strong style="color:var(--text-primary)">"This was never how it was before."</strong> Fear of retaliation is real and documented. Partners have been conditioned over time to avoid speaking up. Even with anonymity promised, they may not believe it is safe. Genuine confidentiality guarantees — not just assurances — are required for honest signal to emerge. Do not allow Tayler or Ray to be involved in scheduling or prep.
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:14px; margin-bottom:12px;">
+
+    <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent-gold); border-radius:4px; padding:18px;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-gold); letter-spacing:0.15em; margin-bottom:3px;">STRONGEST SIGNAL — START HERE</div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent-green); margin-bottom:2px;">INDEPENDENCE FIRE SPRINKLER</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;">Lester, PA</div>
+      <div style="font-size:12px; color:var(--text-secondary); line-height:1.65;"><strong style="color:var(--text-primary);">Contact: Joe Verello · Kevin West</strong><br>The VP Sales did not know this team had sales reps before this engagement — zero support had existed. The full team attended every optional coaching call voluntarily, staying 2+ hours beyond schedule. After the kickoff, they specifically requested a visit by name. Kevin attended optional leadership calls. This is the most independent signal available.</div>
+    </div>
+
+    <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent-green); border-radius:4px; padding:18px;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent-green); margin-bottom:2px;">JARRETT FIRE PROTECTION</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;">Nashville, TN</div>
+      <div style="font-size:12px; color:var(--text-secondary); line-height:1.65;"><strong style="color:var(--text-primary);">Contact: Taylor Rhode · Haley Davis · Aubrey Jokerst</strong><br>Joslyn booked 11 meetings in her first week using the new framework. Haley — 3-year top performer — was first to fully test the training and closed same day at a higher price than a competitor. That had never happened before. Ask them when structured coaching started and what it produced.</div>
+    </div>
+
+    <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent-green); border-radius:4px; padding:18px;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent-green); margin-bottom:2px;">REGIONAL FIRE PROTECTION</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;">Williamsport, MD</div>
+      <div style="font-size:12px; color:var(--text-secondary); line-height:1.65;"><strong style="color:var(--text-primary);">Contact: Joe Motta · Kellsie Riley</strong><br>Joe personally agreed to train Naomi on the industry after Tayler refused to and blocked the time slot. Kellsie ran her first independent meeting after 7 months in role and closed within 2 days. The pre-authorized travel visit to her was canceled and delayed without future updates.</div>
+    </div>
+
+    <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent-green); border-radius:4px; padding:18px;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent-green); margin-bottom:2px;">ARAPAHOE FIRE PROTECTION</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;">Aurora + Wheat Ridge, CO</div>
+      <div style="font-size:12px; color:var(--text-secondary); line-height:1.65;"><strong style="color:var(--text-primary);">Contact: Bruce Hufford · Jamisen Buccino</strong><br>Jamisen was 1 year in with zero prior structured coaching. First sessions produced immediate engagement — she requested play-by-plays of every technique. Bruce attended optional leadership calls and planned to continue. A full coaching recap was ready to deliver the Friday Naomi was terminated. It never reached them.</div>
+    </div>
+
+    <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent-green); border-radius:4px; padding:18px;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent-green); margin-bottom:2px;">PREMIER FIRE PROTECTION</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;">Bristol, TN</div>
+      <div style="font-size:12px; color:var(--text-secondary); line-height:1.65;"><strong style="color:var(--text-primary);">Contact: Bridget · Chad · Landon Slemp</strong><br>Landon: "exactly what I've been looking for in support." Bridget and Chad stayed hours beyond scheduled calls — turned into 1:1 coaching on managing reps and new hire interviewing and prospecting cadence. Leadership engagement well beyond the scheduled scope.</div>
+    </div>
+
+    <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent-blue); border-radius:4px; padding:18px;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent-blue); margin-bottom:2px;">FIRE SAFETY FIRST</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;">Santa Ana, CA</div>
+      <div style="font-size:12px; color:var(--text-secondary); line-height:1.65;"><strong style="color:var(--text-primary);">Contact: John Saia · Nick Saia</strong><br>Not included in the original kickoff — invited directly to Skool and appreciated the collaborative, inclusive approach. Can speak to what communication and access looked like before and after direct engagement with an independent operator.</div>
+    </div>
+
+  </div>
+
+
+    <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent-gold); border-radius:4px; padding:18px;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--accent-gold); letter-spacing:0.15em; margin-bottom:3px;">STRONGEST CONVERSION STORY</div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent-green); margin-bottom:2px;">NASCO</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;"></div>
+      <div style="font-size:12px; color:var(--text-secondary); line-height:1.65;"><strong style="color:var(--text-primary);">Contact: Valerie Peter · Shannon</strong><br>Valerie was one of the most skeptical partners at the start — not bought in. By the end of the first coaching cycle she was one of the strongest advocates: sent multiple emails and called about excitement unprompted. Shannon sent her wins directly, spoke up in team meetings, and reported her best month so far. This is the clearest before-and-after conversion story in the entire partner group. Ask them both what changed.</div>
+    </div>
+
+  <div style="background:rgba(230,57,70,0.04); border:1px solid rgba(230,57,70,0.15); border-radius:4px; padding:16px 20px; font-size:12.5px; color:var(--text-secondary); line-height:1.7;">
+    <strong style="color:var(--accent-red);">Interview guidance:</strong> Do not route through Tayler or Ray. Do not tell partners what the interview is about in advance. Ask: What existed before December 2025? What changed Feb 6–20? What do you actually use today? Where is communication restricted? What would increase your confidence to scale? <strong style="color:var(--text-primary);">The answers will not match what was presented on the slide deck.</strong>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── 11: DECISIONS ─── -->
+  <div id="decisions" class="phase-header">
+    <div class="phase-number">11</div>
+    <div class="phase-info">
+      <div class="phase-title">Four Recommendations for InvestCorp</div>
+      <div class="phase-dates">In Priority Order — Each Reduces a Specific Risk</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:16px; margin-bottom:8px;">
+    <div style="padding:22px; background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--accent-gold); border-radius:4px;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--accent-gold); margin-bottom:12px; letter-spacing:0.15em;">DECISION 01 — MOST URGENT</div>
+      <div style="font-size:13px; color:var(--text-secondary); line-height:1.75;">Commission 6–10 confidential partner interviews using structured questions on enablement, communication, clarity, and what would make them scale with confidence. <strong style="color:var(--text-primary);">All employees have been conditioned by fear-based power dynamics. They will likely be skeptical about confidentiality and afraid of retaliation. Real protection — not just a promise — must be provided before honest signal will emerge.</strong></div>
+    </div>
+    <div style="padding:22px; background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--accent-gold); border-radius:4px;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--accent-gold); margin-bottom:12px; letter-spacing:0.15em;">DECISION 02</div>
+      <div style="font-size:13px; color:var(--text-secondary); line-height:1.75;">Get unbiased insight on the org chart and leadership decision-making matrix. Establish direct communication lanes between an independent operator and partner sales managers — removing the single-threaded translation chain that creates execution latency and accountability gaps at every level.</div>
+    </div>
+
+    <div style="padding:22px; background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--accent-gold); border-radius:4px;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--accent-gold); margin-bottom:12px; letter-spacing:0.15em;">DECISION 03</div>
+      <div style="font-size:13px; color:var(--text-secondary); line-height:1.75;">Mandate an independent CRM/Salesforce audit covering reporting integrity, definitions, pipeline hygiene, activity integrity, and adoption proof across all 13 partner companies. <strong style="color:var(--text-primary);">Do not accept summarized dashboards as truth until this is complete.</strong></div>
+    </div>
+  </div>
+
+  <div class="phase-divider"></div>
+
+  <!-- ─── 12: EXHIBIT INDEX ─── -->
+  <div id="exhibits" class="phase-header">
+    <div class="phase-number">12</div>
+    <div class="phase-info">
+      <div class="phase-title">Exhibit Index</div>
+      <div class="phase-dates">All exhibits available on request — digital and physical copies exist</div>
+    </div>
+    <div class="phase-rule"></div>
+  </div>
+
+  <table class="summary-table" style="margin-bottom:8px;">
+    <thead>
+      <tr>
+        <th style="width:10%">Exhibit</th>
+        <th style="width:27%">Document</th>
+        <th>What It Proves</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>EX-001</td>
+        <td><strong>Offer Letter — Nov 21, 2025</strong></td>
+        <td>Confirms operator scope: national accounts, KPIs, revenue, vendor management, 90% travel. Title: Director of Sales Training — not Regional Manager. <strong>Note: the role description in the offer letter contradicts the job posting, the later role clarification shown during the Jan 21 meeting, and the day-to-day mandate communicated after hire. Three different versions of the same role — each narrower than the last.</strong></td>
+      </tr>
+      <tr>
+        <td>EX-002</td>
+        <td><strong>Interview Transcripts — Nov 3 &amp; Nov 12, 2025</strong></td>
+        <td>Documents full role scope discussed, the Ray vs. Tayler org chart misalignment from the start, and Seth's introduction as technical trainer — plus his later denial of training on industry access: "that will never be your role."</td>
+      </tr>
+      <tr>
+        <td>EX-003</td>
+        <td><strong>Homework Assignment Email — Dec 2, 2025, 1:20 PM</strong></td>
+        <td>The day-before-Day-1 mandate. Every deliverable later presented to InvestCorp as existing infrastructure was assigned in this single email. <strong>Note: role description in this email contradicts the offer letter, the job posting, and the future role clarification — a pattern of shifting mandates used to maintain control. The only thing it matched was what was discussed in the interview process as it was the solution presented as my deliverable promise.</strong></td>
+      </tr>
+      <tr>
+        <td>EX-004</td>
+        <td><strong>Lincoln GFS Value Creation Deck — Dec 3, 2025</strong></td>
+        <td>InvestCorp's own deck from Day 1 lists the exact same priorities as the Homework Assignment sent 18 hours earlier. The "current state" you were shown was the future state being built starting that morning. Both documents are dated — verifiable side by side.</td>
+      </tr>
+      <tr>
+        <td>EX-005</td>
+        <td><strong>Org Chart Screenshots — Jan 21, 2026, 10:35 AM</strong></td>
+        <td>Org chart never existed in approved form. HR could not share it. First approved version seen simultaneously by Naomi and InvestCorp — the investors saw the org chart at the same moment the operator did.</td>
+      </tr>
+      <tr>
+        <td>EX-SKL</td>
+        <td><strong>Skool Platform Timestamps</strong></td>
+        <td>Community built Dec 29–31. Assigned Dec 29. Not pre-existing. Look at the congruency between Skool documents and the slide deck presented to you weeks later — it's categorically the same, even the messaging and verbiage. This is hard proof it was not pre-existing in documents or implementation with the team.</td>
+      </tr>
+      <tr>
+        <td>EX-VID</td>
+        <td><strong>Kickoff Call Recording — Feb 6, 2026</strong></td>
+        <td>Full system launch on video. Ray asks a KPI question — apparent he was unaware of the standards before the public announcement. Rep and partner engagement documented in real time.</td>
+      </tr>
+      <tr>
+        <td>EX-GTM</td>
+        <td><strong>Raj Sheth GTM Follow-Up + Internal Response — Jan 21, 2026</strong></td>
+        <td>InvestCorp requests funnel data. Internal response acknowledges: tracking = ZoomInfo + GroupMe, Salesforce stages being rebuilt, close dates not used. System not operational at time of investor presentation.</td>
+      </tr>
+      <tr>
+        <td>EX-010</td>
+        <td><strong>Travel Prioritization + Next Steps Email</strong></td>
+        <td>Tayler's pre-authorization of the three trips booked. Directly contradicts the "resistant to travel" narrative presented to Ray — who admitted he had not read the email chain.</td>
+      </tr>
+      <tr>
+        <td>EX-011</td>
+        <td><strong>Tayler's Rewritten Investor Response</strong></td>
+        <td>Naomi drafted direct answers to Raj's diligence questions. Tayler rewrote them, removing specifics and substituting "trust the process" framing. Documents deliberate opacity in response to investor requests for clarity.</td>
+      </tr>
+      <tr>
+        <td>EX-012</td>
+        <td><strong>Aubrey Salesforce Screenshots — ~Feb 2, 2026</strong></td>
+        <td>Pipeline data obtained — then withheld from InvestCorp by Tayler before the investor meeting.</td>
+      </tr>
+      <tr>
+        <td>EX-CONF</td>
+        <td><strong>Post-Dinner Text Thread</strong></td>
+        <td>Tayler referenced undisclosed personal details from the background check in conversation after the InvestCorp dinner — a separate governance and conduct concern.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ─── CONCLUSION ─── -->
+  <div class="conclusion">
+    <h3>What InvestCorp Should Know — In My Words</h3>
+
+    <p>On December 2nd — the evening before I walked into your Nashville office — I received a written assignment: build the scalable sales system. Scripts, objections, training academy, KPIs, meeting frameworks, onboarding structure. The next morning I sat in the InvestCorp Value Creation Session. The priorities in that room were <strong>word-for-word the deliverables I had been assigned the night before.</strong> That is not a coincidence. That is why I was hired — to build what you were told already existed.</p>
+
+    <p>When you asked in January for funnel reports, rep-level tracking, pipeline integrity, and KPI definitions — I had been asking those same questions since week one. The internal answer: tracking was primarily ZoomInfo credits and GroupMe messages. Pipeline stages were being rebuilt. Close dates weren't being used. <strong>The system wasn't operational. It was being built by me, under your timeline, presented to you as if it already existed.</strong></p>
+
+    <p>The system launched February 6th. In the first nine days: Shannon Whitaker had her best month on record. Joslyn Jarrett booked 11 meetings in one week. Kellsie Riley closed her first independent deal in seven months within two days of training. Landon Slemp said it was "exactly what I've been looking for." The Independence team — who the VP of Sales didn't know had sales reps — attended every optional coaching call voluntarily and requested my visit by name. <strong>I was terminated on February 20th.</strong></p>
+
+    <p>The stated reasons were "expectations" and "alignment." When I asked for a single example of either — none was given. What I know from my conversations with Tayler and Ray is that I was becoming too visible, too connected to the reps and partners, and too effective to remain positioned as invisible infrastructure supporting a narrative that the scalable system already existed before I arrived. Evidence of this comes from their direct quotes: Tayler said, and I quote, that I was <em>"too ambitious"</em> and that I needed to <em>"slow down — I should take 6 months."</em> But it was never made clear what I would be doing in that timeframe when InvestCorp was pushing for results — because Ray told me the InvestCorp 90-day plan <em>was</em> my plan. Another example of shifting role clarity used to manage scope. Ray said <em>"you are just an extension of Tayler"</em> in our 1:1s many times — which further confirms this narrative.</p>
+
+    <p><strong>Don't take my word for any of this. That's exactly the point.</strong> Talk to Joe and Kevin at Independence — they had no support before me, the VP didn't know they existed, and they asked for me by name. Talk to Kellsie and Joe at Regional — Joe trained me in the afternoons on the industry because Tayler refused to, saying "it would never be my job." Talk to Haley and Aubrey at Jarrett Fire — Haley has been a top performer for three years and this was her first framework that produced a same-day close. Talk to Jamisen and Bruce at Arapahoe — Jamisen was a year in with no coaching, and the recap I was going to send her on the Friday I was let go never reached her. Talk to Jason, the COO, independently of Tayler or Ray. Do not schedule any of these conversations through current sales leadership and do not allow prep calls. The fear is real. The conditioning is real. Give them genuine safety and they will tell you what you need to know.</p>
+
+    <p>The risk to your investment is not this document. <strong>The risk is that you continue making decisions about performance, reporting, and execution using information that routes entirely through the same family-linked control stack you have been pressing for clarity on since January</strong> — with no independent verification layer, no audit of what the numbers actually mean, and no operator accountable to you directly for what was built. The system exists. The partner trust is built. The adoption was working. What happens next is your decision.</p>
+  </div>
+
+</main>
+
+<footer>
+  <span>CONFIDENTIAL — Director of Sales Training, Guardian Fire Services</span>
+  <span>Naomi Nazih Shtaiwi &nbsp;·&nbsp; <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6d1402181f030815190c1d010c14081f2d0a000c0401430e0200">[email&#160;protected]</a></span>
+  <span>All dates verifiable via timestamped documentation on request</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const sections = document.querySelectorAll('[id]');
+  const navItems = document.querySelectorAll('.nav-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navItems.forEach(i => i.classList.remove('active'));
+        const active
